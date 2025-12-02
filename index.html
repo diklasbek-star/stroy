@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СтройМастерПро — Строительство домов под ключ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Базовые стили */
+        :root {
+            --primary: #f97316;
+            --primary-dark: #ea580c;
+            --secondary: #0ea5e9;
+            --dark: #1e293b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --success: #10b981;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #ffffff;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--darker);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .accent {
+            color: var(--primary);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 18px 40px;
+            font-size: 18px;
+        }
+
+        /* Хедер */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--darker);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .header-contacts {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .phone {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--darker);
+            text-decoration: none;
+        }
+
+        .phone i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .callback {
+            font-size: 14px;
+            color: var(--primary);
+            text-decoration: underline;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Герой секция */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            color: white;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--light-gray);
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-text {
+            color: white;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* Услуги */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.05);
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--darker);
+        }
+
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--dark);
+        }
+
+        .service-features li:last-child {
+            border-bottom: none;
+        }
+
+        .service-features li i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* Проекты */
+        .projects-section {
+            background-color: #f8fafc;
+        }
+
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background-color: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .project-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(249, 115, 22, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* Этапы работы */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            counter-reset: step-counter;
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 80px;
+        }
+
+        .step-item:before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .step-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--darker);
+        }
+
+        /* Форма заявки */
+        .contact-section {
+            background: linear-gradient(135deg, var(--darker) 0%, #1e293b 100%);
+            color: white;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--darker);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: white;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--gray);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links,
+            .header-contacts {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-hard-hat logo-icon"></i>
+                <div class="logo-text">Строй<span>Мастер</span>Про</div>
+            </a>
+            
+            <nav>
+                <div class="nav-links">
+                    <a href="#home">Главная</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#projects">Проекты</a>
+                    <a href="#steps">Этапы работы</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+            
+            <div class="header-contacts">
+                <a href="tel:+79991234567" class="phone">
+                    <i class="fas fa-phone"></i>+7 (999) 123-45-67
+                </a>
+                <div class="callback" id="callbackHeader">Заказать звонок</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>Строительство домов <span>под ключ</span> в Москве и области</h1>
+                <p>Полный цикл строительных работ: от проектирования до сдачи объекта. Гарантия качества, соблюдение сроков и фиксированная цена в договоре.</p>
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-large">Рассчитать стоимость</a>
+                    <a href="#projects" class="btn btn-outline btn-large">Посмотреть проекты</a>
+                </div>
+            </div>
+            
+            <div class="stats fade-in">
+                <div class="stat-item">
+                    <span class="stat-number">12+</span>
+                    <span class="stat-text">лет на рынке</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">150+</span>
+                    <span class="stat-text">реализованных проектов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">24</span>
+                    <span class="stat-text">месяца гарантии</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-text">клиентов рекомендуют</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наши <span class="accent">услуги</span></h2>
+                <p>Полный спектр строительных и отделочных работ любой сложности</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Строительство домов">
+                    </div>
+                    <div class="service-content">
+                        <h3>Строительство домов</h3>
+                        <p>Возведение частных домов, коттеджей и дач по индивидуальным и типовым проектам.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Каркасные дома</li>
+                            <li><i class="fas fa-check"></i> Дома из бруса</li>
+                            <li><i class="fas fa-check"></i> Кирпичные дома</li>
+                            <li><i class="fas fa-check"></i> Газобетонные блоки</li>
+                        </ul>
+                        <a href="#" class="btn" style="margin-top: 20px;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ремонт и отделка">
+                    </div>
+                    <div class="service-content">
+                        <h3>Ремонт и отделка</h3>
+                        <p>Качественный ремонт квартир, офисов и коммерческих помещений под ключ.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Косметический ремонт</li>
+                            <li><i class="fas fa-check"></i> Капитальный ремонт</li>
+                            <li><i class="fas fa-check"></i> Дизайнерская отделка</li>
+                            <li><i class="fas fa-check"></i> Евроремонт</li>
+                        </ul>
+                        <a href="#" class="btn" style="margin-top: 20px;">Подробнее</a>
+                    </div>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Инженерные системы">
+                    </div>
+                    <div class="service-content">
+                        <h3>Инженерные системы</h3>
+                        <p>Проектирование и монтаж всех видов инженерных коммуникаций.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Отопление и водоснабжение</li>
+                            <li><i class="fas fa-check"></i> Электрика и освещение</li>
+                            <li><i class="fas fa-check"></i> Вентиляция и кондиционирование</li>
+                            <li><i class="fas fa-check"></i> Умный дом</li>
+                        </ul>
+                        <a href="#" class="btn" style="margin-top: 20px;">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Проекты -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Наши <span class="accent">проекты</span></h2>
+                <p>Реализованные объекты, которые говорят сами за себя</p>
+            </div>
+            
+            <div class="projects-filter fade-in">
+                <button class="filter-btn active" data-filter="all">Все проекты</button>
+                <button class="filter-btn" data-filter="house">Дома</button>
+                <button class="filter-btn" data-filter="apartment">Квартиры</button>
+                <button class="filter-btn" data-filter="commercial">Коммерческие</button>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card fade-in" data-category="house">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Коттедж в Подмосковье">
+                        <div class="project-overlay">
+                            <a href="#" class="btn">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Коттедж в Подмосковье</h3>
+                        <p>Двухэтажный дом площадью 180 м² с гаражом и террасой. Срок строительства — 6 месяцев.</p>
+                        <div class="project-meta">
+                            <span>Площадь: 180 м²</span>
+                            <span>Срок: 6 мес.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="apartment">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Квартира в ЖК Премиум">
+                        <div class="project-overlay">
+                            <a href="#" class="btn">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Квартира в ЖК Премиум</h3>
+                        <p>Евроремонт трехкомнатной квартиры 95 м² в современном стиле с дизайнерской отделкой.</p>
+                        <div class="project-meta">
+                            <span>Площадь: 95 м²</span>
+                            <span>Срок: 3 мес.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card fade-in" data-category="commercial">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Офисный центр">
+                        <div class="project-overlay">
+                            <a href="#" class="btn">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Офисный центр</h3>
+                        <p>Реконструкция и отделка офисного помещения площадью 300 м² для IT-компании.</p>
+                        <div class="project-meta">
+                            <span>Площадь: 300 м²</span>
+                            <span>Срок: 4 мес.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Этапы работы -->
+    <section id="steps">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Этапы <span class="accent">работы</span></h2>
+                <p>Четкий процесс от первой консультации до сдачи объекта</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step-item fade-in">
+                    <h3>Консультация и замер</h3>
+                    <p>Выезд специалиста на объект, обсуждение задач, замеры и подготовка коммерческого предложения.</p>
+                </div>
+                
+                <div class="step-item fade-in">
+                    <h3>Проектирование</h3>
+                    <p>Разработка дизайн-проекта, согласование планировок и подбор материалов.</p>
+                </div>
+                
+                <div class="step-item fade-in">
+                    <h3>Заключение договора</h3>
+                    <p>Фиксация стоимости, сроков и всех условий работы в официальном договоре.</p>
+                </div>
+                
+                <div class="step-item fade-in">
+                    <h3>Реализация и сдача</h3>
+                    <p>Выполнение работ с поэтапным контролем качества и итоговая сдача объекта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты и форма -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h2>Оставьте заявку на <span class="accent">бесплатный</span> расчет</h2>
+                    <p>Наш менеджер свяжется с вами в течение 15 минут, чтобы обсудить детали вашего проекта.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Телефон</h4>
+                                <p>+7 (999) 123-45-67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@stroymasterpro.ru</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Адрес офиса</h4>
+                                <p>г. Москва, ул. Строителей, д. 15, оф. 304</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form fade-in">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" class="form-control" placeholder="Иван Иванов" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Телефон *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+7 (999) 123-45-67" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service">Тип услуги</label>
+                            <select id="service" class="form-control">
+                                <option value="">Выберите услугу</option>
+                                <option value="house">Строительство дома</option>
+                                <option value="apartment">Ремонт квартиры</option>
+                                <option value="commercial">Коммерческий ремонт</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="Опишите ваш проект..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-large" style="width: 100%;">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <i class="fas fa-hard-hat logo-icon"></i>
+                        <div class="logo-text">Строй<span>Мастер</span>Про</div>
+                    </a>
+                    <p style="margin-top: 20px; color: var(--gray);">Строительство и ремонт любой сложности с гарантией качества. Работаем в Москве и Московской области с 2010 года.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Услуги</h4>
+                    <div class="footer-links">
+                        <a href="#">Строительство домов</a>
+                        <a href="#">Ремонт квартир</a>
+                        <a href="#">Отделка офисов</a>
+                        <a href="#">Инженерные системы</a>
+                        <a href="#">Дизайн-проекты</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Компания</h4>
+                    <div class="footer-links">
+                        <a href="#">О нас</a>
+                        <a href="#">Отзывы</a>
+                        <a href="#">Наша команда</a>
+                        <a href="#">Вакансии</a>
+                        <a href="#">Блог</a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-phone"></i> +7 (999) 123-45-67</a>
+                        <a href="#"><i class="fas fa-envelope"></i> info@stroymasterpro.ru</a>
+                        <a href="#"><i class="fas fa-map-marker-alt"></i> Москва, ул. Строителей, 15</a>
+                        <a href="#"><i class="fas fa-clock"></i> Пн-Пт: 9:00-19:00</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 СтройМастерПро. Все права защищены.</p>
+                <p style="margin-top: 5px; font-size: 12px;">Сайт создан как демо для портфолио на Kwork</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Фильтрация проектов
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем активный класс у всех кнопок
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Добавляем активный класс текущей кнопке
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const projects = document.querySelectorAll('.project-card');
+                
+                projects.forEach(project => {
+                    if (filter === 'all' || project.getAttribute('data-category') === filter) {
+                        project.style.display = 'block';
+                    } else {
+                        project.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Отправка формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            
+            // Имитация отправки
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Спасибо, ${name}! Ваша заявка принята. Мы свяжемся с вами по номеру ${phone} в ближайшее время.`);
+                this.reset();
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1500);
+        });
+        
+        // Заказ звонка
+        document.getElementById('callbackHeader').addEventListener('click', function() {
+            const phone = prompt('Введите ваш номер телефона:');
+            if (phone) {
+                alert(`Спасибо! Мы перезвоним вам на номер ${phone} в течение 15 минут.`);
+            }
+        });
+        
+        // Анимация появления при скролле
+        function checkFadeIn() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+        
+        // Мобильное меню
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            const headerContacts = document.querySelector('.header-contacts');
+            const icon = this.querySelector('i');
+            
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+                headerContacts.style.display = 'none';
+                icon.className = 'fas fa-bars';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '30px 20px';
+                navLinks.style.gap = '20px';
+                navLinks.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                
+                headerContacts.style.display = 'flex';
+                headerContacts.style.position = 'absolute';
+                headerContacts.style.top = 'calc(100% + 200px)';
+                headerContacts.style.left = '0';
+                headerContacts.style.width = '100%';
+                headerContacts.style.backgroundColor = 'white';
+                headerContacts.style.padding = '20px';
+                headerContacts.style.alignItems = 'center';
+                headerContacts.style.flexDirection = 'column';
+                
+                icon.className = 'fas fa-times';
+            }
+        });
+        
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#') return;
+                
+                e.preventDefault();
+                const targetElement = document.querySelector(href);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            checkFadeIn();
+            window.addEventListener('scroll', checkFadeIn);
+        });
+    </script>
+</body>
+</html>
